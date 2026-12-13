@@ -511,43 +511,27 @@
       cursor: pointer;
     }
 
-    /* Profile Tab (Screenshot Style) */
-    .profile-sheet {
-      background: #0e131d;
-      border: 1px solid #1e2738;
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-    .sheet-handle {
-      width: 44px;
-      height: 4px;
-      border-radius: 99px;
-      background: #2a3346;
-      margin: 0 auto 14px;
-    }
+    /* Profile Tab */
     .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       align-items: center;
       gap: 14px;
       margin-bottom: 12px;
     }
     .profile-avatar {
-      width: 58px;
-      height: 58px;
-      min-width: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      border: 2.5px solid #ff5252;
-      background: #171d29;
+      border: 2px solid var(--red);
+      background: #1b2230;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 0 18px rgba(255, 82, 82, 0.25);
+      font-size: 24px;
     }
     .level-bar {
       height: 6px;
@@ -573,22 +557,16 @@
       border-radius: 14px;
       padding: 12px 14px;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .mini-stat-card:active {
-      transform: scale(0.985);
     }
     .vip-box {
-      background: #15171e;
-      border: 1.5px solid #c9971c;
+      background: var(--bg-card);
+      border: 1px solid #4a3b18;
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 0 22px rgba(255, 179, 0, 0.08);
     }
     .vip-inner {
-      background: #1a212f;
-      border: 1px solid #263044;
+      background: var(--bg-card-2);
       border-radius: 12px;
       padding: 12px;
       margin-top: 10px;
@@ -596,11 +574,11 @@
     .vip-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
     .btn-blue {
-      background: #2979ff;
+      background: var(--blue);
       border: none;
       color: #fff;
       padding: 10px;
@@ -610,7 +588,7 @@
       cursor: pointer;
     }
     .btn-gold {
-      background: #ffb300;
+      background: var(--gold);
       border: none;
       color: #111;
       padding: 10px;
@@ -619,53 +597,16 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .feature-card {
-      background: #121722;
-      border: 1px solid #222b3d;
-      border-radius: 14px;
-      padding: 13px 14px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .feature-card:active {
-      border-color: #3a4966;
-    }
-    .feature-ico {
-      font-size: 17px;
-      margin-bottom: 5px;
-      display: block;
-    }
-    .feature-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: #fff;
-    }
-    .feature-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .community-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .comm-btn {
-      background: #121722;
-      border: 1px solid #222b3d;
+    .close-menu-btn {
+      width: 100%;
+      background: #261418;
+      border: 1px solid #5a222c;
+      color: #ff8a80;
+      padding: 12px;
       border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-top: 4px;
       cursor: pointer;
     }
 
@@ -757,54 +698,6 @@
       margin-top: 14px;
       cursor: pointer;
       box-shadow: 0 4px 18px var(--red-glow);
-    }
-
-    /* Lucky Wheel */
-    .wheel-wrap {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      margin: 14px auto;
-    }
-    .wheel-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 20px;
-      z-index: 5;
-      color: var(--gold);
-    }
-    .wheel-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 5px solid var(--gold);
-      background: conic-gradient(
-        #e53935 0deg 60deg,
-        #19202d 60deg 120deg,
-        #00b248 120deg 180deg,
-        #19202d 180deg 240deg,
-        #2979ff 240deg 300deg,
-        #19202d 300deg 360deg
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 2.6s cubic-bezier(0.18, 0.89, 0.32, 1.02);
-    }
-    .wheel-center {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #0e131d;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--gold);
     }
 
     /* Watchlist Row */
@@ -936,79 +829,76 @@
 
     <!-- PROFILE TAB -->
     <section id="tab-profile" class="view-section">
-      <div class="profile-sheet">
-        <div class="sheet-handle"></div>
-
-        <div class="profile-card">
-          <div class="profile-avatar">🤖</div>
-          <div style="flex:1;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong id="tgUserName" style="font-size:16px;letter-spacing:1px;">SAM</strong>
-              <span id="profileTierBadge" style="background:#232b3b;font-size:10px;padding:2px 7px;border-radius:6px;color:#9aa5b4;font-weight:700;">FREE USER</span>
-            </div>
-            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-              Explorer Level 1 • <span id="profileRefCount">0</span> Invites
-            </div>
-            <div class="level-bar"><div class="level-fill"></div></div>
+      <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="tgUserName" style="font-size:16px;">SAMRAT</strong>
+            <span id="profileTierBadge" style="background:#232b3b;font-size:10px;padding:2px 7px;border-radius:6px;color:#9aa5b4;">FREE USER</span>
           </div>
-        </div>
-
-        <div class="two-col-grid">
-          <div class="mini-stat-card" onclick="openVipProgressModal()">
-            <div style="font-size:12px;color:var(--text-muted);">💎 Gems Balance</div>
-            <div style="font-size:20px;font-weight:800;margin-top:4px;" id="profileGems">0</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+            Explorer Level 1 • <span id="profileRefCount">0</span> Invites
           </div>
-          <div class="mini-stat-card" onclick="openVipPassModal()">
-            <div style="font-size:12px;color:var(--gold);font-weight:700;">👑 VIP Pass</div>
-            <div style="font-size:14px;font-weight:700;margin-top:6px;" id="profileVipStatusText">Upgrade Now →</div>
-          </div>
-        </div>
-
-        <div class="vip-box">
-          <div style="font-weight:700;color:var(--gold);font-size:14px;">🎁 VIP Missions (ফ্রি ভিআইপি অফার)</div>
-          <div class="vip-inner">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:13.5px;">🚀 বন্ধুদের ইনভাইট করুন</strong>
-              <span style="background:#00b248;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;">+১০ Gems</span>
-            </div>
-            <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
-              বন্ধুদের ইনভাইট করলেই ৫০ পয়েন্ট দিয়ে ২৪ ঘণ্টার সম্পূর্ণ নো-অ্যাড ভিআইপি উপভোগ করুন!
-            </p>
-            <div class="vip-btns">
-              <button class="btn-blue" onclick="shareInvite()">🔗 ইনভাইট</button>
-              <button class="btn-gold" onclick="openVipProgressModal()">🎁 প্রগ্রেস</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature-card" onclick="switchTab('saved')">
-            <span class="feature-ico" style="color:#ff5252;">🔖</span>
-            <div class="feature-title">My Saved</div>
-            <div class="feature-sub">Watchlist videos (<span id="profileSavedMini">0</span>)</div>
-          </div>
-          <div class="feature-card" onclick="shareInvite()">
-            <span class="feature-ico" style="color:#40c4ff;">🔗</span>
-            <div class="feature-title">Refer &amp; Earn</div>
-            <div class="feature-sub">Get 10 Gems free</div>
-          </div>
-          <div class="feature-card" onclick="openVideoRequestModal()">
-            <span class="feature-ico" style="color:#00e676;">⇄</span>
-            <div class="feature-title">Video Request</div>
-            <div class="feature-sub">Track request status (<span id="profileReqMini">0</span>)</div>
-          </div>
-          <div class="feature-card" onclick="openLuckyWheelModal()">
-            <span class="feature-ico" style="color:#ffb300;">☸</span>
-            <div class="feature-title">Lucky Wheel</div>
-            <div class="feature-sub">Spin &amp; win points</div>
-          </div>
-        </div>
-
-        <div class="community-bar">
-          <div class="comm-btn" onclick="openExternalUrl('https://t.me/' + BOT_USERNAME)">📢</div>
-          <div class="comm-btn" onclick="shareInvite()">✈</div>
+          <div class="level-bar"><div class="level-fill"></div></div>
         </div>
       </div>
+
+      <div class="two-col-grid">
+        <div class="mini-stat-card" onclick="openVipProgressModal()">
+          <div style="font-size:12px;color:var(--text-muted);">💎 Gems Balance</div>
+          <div style="font-size:20px;font-weight:800;margin-top:4px;" id="profileGems">0</div>
+        </div>
+        <div class="mini-stat-card" onclick="openVipPassModal()">
+          <div style="font-size:12px;color:var(--gold);">👑 VIP Pass</div>
+          <div style="font-size:14px;font-weight:700;margin-top:6px;" id="profileVipStatusText">Upgrade Now →</div>
+        </div>
+      </div>
+
+      <div class="vip-box">
+        <div style="font-weight:700;color:var(--gold);font-size:14px;">🎁 VIP Missions (ফ্রি ভিআইপি অফার)</div>
+        <div class="vip-inner">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13.5px;">🚀 বন্ধুদের ইনভাইট করুন</strong>
+            <span style="background:#00b248;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700;">+১০ Gems</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+            বন্ধুদের ইনভাইট করলেই ৫০ পয়েন্ট দিয়ে ২৪ ঘণ্টার সম্পূর্ণ নো-অ্যাড ভিআইপি উপভোগ করুন!
+          </p>
+          <div class="vip-btns">
+            <button class="btn-blue" onclick="shareInvite()">🔗 ইনভাইট</button>
+            <button class="btn-gold" onclick="openVipProgressModal()">🎁 প্রগ্রেস</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="mini-stat-card" onclick="switchTab('saved')">
+          <div style="font-weight:700;font-size:14px;">🔖 My Saved</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Watchlist videos (<span id="profileSavedMini">0</span>)</div>
+        </div>
+        <div class="mini-stat-card" onclick="shareInvite()">
+          <div style="font-weight:700;font-size:14px;">🔗 Refer &amp; Earn</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Get 10 Gems free</div>
+        </div>
+        <div class="mini-stat-card" onclick="openVideoRequestModal()">
+          <div style="font-weight:700;font-size:14px;">⇄ Video Request</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Track request status (<span id="profileReqMini">0</span>)</div>
+        </div>
+        <div class="mini-stat-card" onclick="openLuckyWheelModal()">
+          <div style="font-weight:700;font-size:14px;">☸ Lucky Wheel</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Spin &amp; win points</div>
+        </div>
+        <div class="mini-stat-card" onclick="openPromoteModal()">
+          <div style="font-weight:700;font-size:14px;">📢 Promote</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Run channel ads</div>
+        </div>
+        <div class="mini-stat-card" onclick="openSupportModal()">
+          <div style="font-weight:700;font-size:14px;">✈ Help &amp; Support</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Contact with admin</div>
+        </div>
+      </div>
+
+      <button class="close-menu-btn" onclick="closeProfileMenu()">Close Menu</button>
     </section>
 
     <!-- VIDEO DETAILS VIEW -->
@@ -1587,10 +1477,8 @@
 
     function submitVideoRequest() {
       const inp = document.getElementById("reqTitleInput");
-      if (!inp) return;
-      const val = inp.value.trim();
-      if (!val) return;
-      videoRequests.unshift({ name: val, status: "Pending" });
+      if (!inp || !inp.value.trim()) return;
+      videoRequests.unshift({ name: inp.value.trim(), status: "Pending" });
       updateGemUI();
       openVideoRequestModal();
     }
@@ -1603,11 +1491,8 @@
         <div style="text-align:center;">
           <h3 style="color:var(--gold);margin-bottom:4px;">☸ Lucky Wheel</h3>
           <p style="font-size:12px;color:#8b95a5;">চাকা ঘুরিয়ে ফ্রি Gems জিতুন!</p>
-          <div class="wheel-wrap">
-            <div class="wheel-pointer">▼</div>
-            <div class="wheel-disc" id="wheelDisc" style="transform: rotate(${wheelAngle}deg);">
-              <div class="wheel-center">GEMS</div>
-            </div>
+          <div id="wheelDisc" style="width:130px;height:130px;border-radius:50%;margin:14px auto;border:4px solid var(--gold);background:radial-gradient(circle,#1e2738,#0e131d);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold);transition:transform 2.2s ease;transform:rotate(${wheelAngle}deg);">
+            🎡 SPIN
           </div>
           <div id="wheelResultText" style="font-size:13px;font-weight:700;color:#00e676;min-height:20px;margin-bottom:10px;">
             ${spunToday ? "আজকের ফ্রি স্পিন সম্পন্ন হয়েছে!" : "স্পিন করতে নিচের বাটনে চাপুন"}
@@ -1625,7 +1510,7 @@
 
       const rewards = [2, 5, 10, 3, 8, 5];
       const prize = rewards[Math.floor(Math.random() * rewards.length)];
-      wheelAngle += 1080 + Math.floor(Math.random() * 300);
+      wheelAngle += 1080 + Math.floor(Math.random() * 270);
 
       const disc = document.getElementById("wheelDisc");
       const btn = document.getElementById("spinWheelBtn");
@@ -1643,7 +1528,48 @@
           btn.innerText = "✓ আজকের স্পিন শেষ";
           btn.style.opacity = "0.6";
         }
-      }, 2650);
+      }, 2250);
+    }
+
+    function openPromoteModal() {
+      openProfileModalContent(`
+        <h3 style="color:var(--gold);margin-bottom:8px;">📢 Promote (Run channel ads)</h3>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">
+          আপনার চ্যানেল বা পোস্ট প্রোমোশন করতে লিঙ্ক দিন অথবা সরাসরি অ্যাডমিনে মেসেজ পাঠান।
+        </p>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input id="promoLinkInput" type="text" placeholder="https://t.me/your_channel" style="flex:1;background:#0f131b;border:1px solid #232c3d;border-radius:10px;padding:9px 12px;color:#fff;font-size:12px;outline:none;" />
+          <button class="btn-gold" style="padding:9px 14px;" onclick="submitPromoRequest()">জমা দিন</button>
+        </div>
+        <button class="btn-blue" style="width:100%;" onclick="openExternalUrl('https://t.me/' + BOT_USERNAME)">✈ অ্যাডমিনে মেসেজ পাঠান</button>
+      `);
+    }
+
+    function submitPromoRequest() {
+      const inp = document.getElementById("promoLinkInput");
+      if (!inp || !inp.value.trim()) return;
+      videoRequests.unshift({ name: "Promo: " + inp.value.trim(), status: "Review" });
+      updateGemUI();
+      openProfileModalContent(`
+        <h3 style="color:var(--green);margin-bottom:8px;">✅ প্রমোশন রিকোয়েস্ট যুক্ত হয়েছে</h3>
+        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:12px;">আপনার প্রমোশন রিকোয়েস্টটি সেভ করা হয়েছে। দ্রুত অনুমোদনের জন্য বটে যোগাযোগ করুন।</p>
+        <button class="btn-blue" style="width:100%;" onclick="openExternalUrl('https://t.me/' + BOT_USERNAME)">✈ বটে যোগাযোগ করুন</button>
+      `);
+    }
+
+    function openSupportModal() {
+      openProfileModalContent(`
+        <h3 style="color:#40c4ff;margin-bottom:8px;">✈ Help &amp; Support</h3>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">
+          কোনো সমস্যা বা সাহায্যের জন্য সরাসরি অ্যাডমিন বটে যোগাযোগ করুন।
+        </p>
+        <button class="btn-blue" style="width:100%;" onclick="openExternalUrl('https://t.me/' + BOT_USERNAME)">✈ Contact Admin (@${BOT_USERNAME})</button>
+      `);
+    }
+
+    function closeProfileMenu() {
+      closeModals();
+      switchTab("home");
     }
 
     async function loadVideosJson() {
