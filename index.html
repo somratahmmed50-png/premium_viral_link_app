@@ -610,6 +610,101 @@
       cursor: pointer;
     }
 
+    /* VIP & Pay Modal (Screenshot Style) */
+    .vip-modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 18px 0 14px;
+    }
+    .v-tab-btn {
+      background: #1a212f;
+      border: 1px solid #283244;
+      color: #9aa5b4;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+    .v-tab-btn.active {
+      background: #e53935;
+      border-color: #ff5252;
+      color: #fff;
+    }
+    .vip-pack-row {
+      background: #19202d;
+      border: 1px solid #263044;
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      text-align: left;
+    }
+    .pack-pay-btn {
+      border: none;
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pack-pay-btn.green { background: #00b248; }
+    .pack-pay-btn.gold { background: #f59e0b; color: #111; }
+    .pack-pay-btn.red { background: #e53935; }
+    .points-box {
+      background: #1b161d;
+      border: 1px solid #7f2d36;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .vip-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-checkin {
+      width: 100%;
+      background: #00a843;
+      border: none;
+      color: #fff;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-watch-ad {
+      width: 100%;
+      background: #e53935;
+      border: none;
+      color: #fff;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-use-pts {
+      width: 100%;
+      background: #ffb300;
+      border: none;
+      color: #111;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
     /* Modals */
     .modal-overlay {
       position: fixed;
@@ -848,7 +943,7 @@
           <div style="font-size:12px;color:var(--text-muted);">💎 Gems Balance</div>
           <div style="font-size:20px;font-weight:800;margin-top:4px;" id="profileGems">0</div>
         </div>
-        <div class="mini-stat-card" onclick="openVipPassModal()">
+        <div class="mini-stat-card" onclick="openVipPassModal('vip')">
           <div style="font-size:12px;color:var(--gold);">👑 VIP Pass</div>
           <div style="font-size:14px;font-weight:700;margin-top:6px;" id="profileVipStatusText">Upgrade Now →</div>
         </div>
@@ -1035,15 +1130,21 @@
       }
     ];
 
+    const MAX_24H_GEMS = 50;
+    const WINDOW_24H_MS = 24 * 60 * 60 * 1000;
+
     let currentVideo = VIDEOS[0];
     let selectedPartNum = 1;
     let savedIds = JSON.parse(localStorage.getItem("pv_saved") || "[]");
-    let gems = parseInt(localStorage.getItem("pv_gems") || "0", 10);
+    let gems = Math.min(MAX_24H_GEMS, parseInt(localStorage.getItem("pv_gems") || "0", 10));
     let inviteCount = parseInt(localStorage.getItem("pv_invites") || "0", 10);
     let vipUntil = parseInt(localStorage.getItem("pv_vip_until") || "0", 10);
     let commentsMap = JSON.parse(localStorage.getItem("pv_comments") || "{}");
     let videoRequests = JSON.parse(localStorage.getItem("pv_requests") || "[]");
     let lastSpinDate = localStorage.getItem("pv_last_spin") || "";
+    let lastCheckinDate = localStorage.getItem("pv_last_checkin") || "";
+    let gemWindowStart = parseInt(localStorage.getItem("pv_gem_win_start") || "0", 10);
+    let gemWindowEarned = parseInt(localStorage.getItem("pv_gem_win_earned") || "0", 10);
     let wheelAngle = 0;
 
     let adOpened = false;
@@ -1065,6 +1166,41 @@
 
     function isVipActive() {
       return Date.now() < vipUntil;
+    }
+
+    function sync24hGemWindow() {
+      const now = Date.now();
+      if (!gemWindowStart || now - gemWindowStart >= WINDOW_24H_MS) {
+        gemWindowStart = now;
+        gemWindowEarned = Math.min(gems, MAX_24H_GEMS);
+        localStorage.setItem("pv_gem_win_start", String(gemWindowStart));
+        localStorage.setItem("pv_gem_win_earned", String(gemWindowEarned));
+      }
+      gems = Math.min(MAX_24H_GEMS, gems);
+    }
+
+    function addGemsWith24hCap(amount) {
+      sync24hGemWindow();
+      const remainingAllowance = Math.max(0, MAX_24H_GEMS - gemWindowEarned);
+      if (remainingAllowance <= 0 || gems >= MAX_24H_GEMS) {
+        gems = Math.min(gems, MAX_24H_GEMS);
+        updateGemUI();
+        alert("২৪ ঘণ্টায় সর্বোচ্চ 50 পয়েন্ট পর্যন্ত জমা করা যাবে! ২৪ ঘণ্টা পর আবার পয়েন্ট নিতে পারবেন।");
+        return 0;
+      }
+
+      const actualAdd = Math.min(amount, remainingAllowance, MAX_24H_GEMS - gems);
+      gems = Math.min(MAX_24H_GEMS, gems + actualAdd);
+      gemWindowEarned = Math.min(MAX_24H_GEMS, gemWindowEarned + actualAdd);
+
+      localStorage.setItem("pv_gem_win_start", String(gemWindowStart));
+      localStorage.setItem("pv_gem_win_earned", String(gemWindowEarned));
+      updateGemUI();
+
+      if (actualAdd < amount) {
+        alert(`২৪ ঘণ্টার সর্বোচ্চ সীমা 50! তাই +${actualAdd} পয়েন্ট যুক্ত হয়েছে।`);
+      }
+      return actualAdd;
     }
 
     function openExternalUrl(url) {
@@ -1090,6 +1226,7 @@
     }
 
     function updateGemUI() {
+      gems = Math.min(MAX_24H_GEMS, gems);
       const vip = isVipActive();
       document.getElementById("gemCount").innerText = gems;
       document.getElementById("profileGems").innerText = gems;
@@ -1345,11 +1482,10 @@
             btn.innerText = `⏳ অপেক্ষা করুন (${sec} সেকেন্ড)...`;
           } else {
             clearInterval(countdownTimer);
-            gems += 5;
-            updateGemUI();
+            addGemsWith24hCap(5);
             btn.disabled = false;
             btn.style.background = "#00c853";
-            btn.innerText = "✅ ভিডিও আনলকড (+5 Gems) — খুলছে...";
+            btn.innerText = "✅ ভিডিও আনলকড — খুলছে...";
 
             autoOpenTimeout = setTimeout(() => {
               deliverUnlockedVideo();
@@ -1378,8 +1514,7 @@
     function shareInvite() {
       const link = getRefCode();
       inviteCount += 1;
-      gems += 10;
-      updateGemUI();
+      addGemsWith24hCap(10);
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(link).catch(() => {});
@@ -1388,13 +1523,14 @@
       const shareText = encodeURIComponent("ফ্রি ভাইরাল কালেকশন দেখতে এই লিঙ্কে জয়েন করুন:\n" + link);
       openProfileModalContent(`
         <h3 style="margin-bottom:8px;">🔗 আপনার রেফারেল লিঙ্ক</h3>
-        <p style="font-size:12px;color:#8b95a5;margin-bottom:10px;">+১০ Gems যোগ হয়েছে! লিঙ্কটি কপি করা হয়েছে:</p>
+        <p style="font-size:12px;color:#8b95a5;margin-bottom:10px;">রেফারেল লিঙ্কটি কপি করা হয়েছে:</p>
         <div style="background:#0f131b;border:1px solid #232c3d;padding:10px;border-radius:10px;font-size:12px;word-break:break-all;margin-bottom:12px;">${link}</div>
         <button class="btn-blue" style="width:100%;" onclick="openExternalUrl('https://t.me/share/url?url=' + encodeURIComponent('${encodeURIComponent(link)}') + '&text=${shareText}')">📤 টেলিগ্রামে শেয়ার করুন</button>
       `);
     }
 
     function openVipProgressModal() {
+      sync24hGemWindow();
       const target = 50;
       const pct = Math.min(100, Math.round((gems / target) * 100));
       const needed = Math.max(0, target - gems);
@@ -1402,7 +1538,7 @@
       openProfileModalContent(`
         <h3 style="color:var(--gold);margin-bottom:8px;">🎁 VIP প্রগ্রেস</h3>
         <p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">
-          বর্তমান ব্যালেন্স: <strong>${gems} Gems</strong> / ${target} Gems
+          বর্তমান ব্যালেন্স: <strong>${gems} Gems</strong> / ${target} Gems (২৪ ঘণ্টায় সর্বোচ্চ ৫০)
         </p>
         <div style="height:10px;background:#232b3b;border-radius:99px;overflow:hidden;margin-bottom:10px;">
           <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#ffb300,#ff6d00);"></div>
@@ -1410,46 +1546,161 @@
         <p style="font-size:12px;color:#8b95a5;margin-bottom:14px;">
           ${needed === 0 ? "আপনার কাছে ২৪ ঘণ্টার VIP চালু করার মতো যথেষ্ট Gems আছে!" : "VIP আনলক করতে আরও " + needed + " Gems প্রয়োজন।"}
         </p>
-        <button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="openVipPassModal()">👑 VIP Pass অপশন দেখুন</button>
+        <button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="openVipPassModal('vip')">👑 VIP Pass অপশন দেখুন</button>
         <button class="btn-blue" style="width:100%;" onclick="resetGemsToZero()">↺ Gems ব্যালেন্স 0 করুন</button>
       `);
     }
 
     function resetGemsToZero() {
       gems = 0;
+      gemWindowEarned = 0;
+      gemWindowStart = Date.now();
+      localStorage.setItem("pv_gem_win_start", String(gemWindowStart));
+      localStorage.setItem("pv_gem_win_earned", "0");
       updateGemUI();
       openVipProgressModal();
     }
 
-    function openVipPassModal() {
-      const active = isVipActive();
-      openProfileModalContent(`
-        <h3 style="color:var(--gold);margin-bottom:8px;">👑 VIP Pass (২৪ ঘণ্টা)</h3>
-        <p style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">
-          স্ট্যাটাস: <strong>${active ? "VIP Active ✓" : "Free User"}</strong><br/>
-          ৫০ Gems দিয়ে ২৪ ঘণ্টার VIP চালু করলে বিজ্ঞাপন ছাড়াই সরাসরি ভিডিও খুলবে।
-        </p>
-        <button class="btn-gold" style="width:100%;" onclick="activateVipPass()">
-          ${gems >= 50 ? "✨ ৫০ Gems দিয়ে VIP চালু করুন" : "🔒 ৫০ Gems লাগবে (বর্তমানে " + gems + " Gems)"}
-        </button>
-      `);
+    function openVipPassModal(activeSubTab = "vip") {
+      sync24hGemWindow();
+      const today = new Date().toISOString().slice(0, 10);
+      const checkedToday = lastCheckinDate === today;
+      const spunToday = lastSpinDate === today;
+      const userName = document.getElementById("tgUserName").innerText || "SAMRAT";
+
+      let bodyHtml = `
+        <div class="vip-modal-tabs">
+          <button class="v-tab-btn ${activeSubTab === "vip" ? "active" : ""}" onclick="openVipPassModal('vip')">💎 VIP &amp;<br/>Pay</button>
+          <button class="v-tab-btn ${activeSubTab === "spin" ? "active" : ""}" onclick="openVipPassModal('spin')">☸ Lucky<br/>Spin</button>
+          <button class="v-tab-btn ${activeSubTab === "leaders" ? "active" : ""}" onclick="openVipPassModal('leaders')">🏆 Leaders</button>
+        </div>
+      `;
+
+      if (activeSubTab === "vip") {
+        bodyHtml += `
+          <div style="text-align:center;margin-bottom:12px;">
+            <h3 style="color:var(--gold);font-size:17px;margin-bottom:4px;">👑 Get Instant VIP Access</h3>
+            <p style="font-size:11.5px;color:#9aa5b4;line-height:1.4;">
+              টেলিগ্রাম ক্রিপ্টো দিয়ে পে করলেই ১ সেকেন্ডে অটোমেটিক VIP চালু হবে!
+            </p>
+          </div>
+
+          <div class="vip-pack-row">
+            <div>
+              <div style="font-size:13px;font-weight:700;">⚡ ১ দিনের VIP পাস</div>
+              <div style="font-size:11px;color:#00e676;">সবার জন্য ট্রায়াল পাস</div>
+            </div>
+            <button class="pack-pay-btn green" onclick="buyVipCrypto('1_day_0.10')">✈ $0.10 USDT</button>
+          </div>
+
+          <div class="vip-pack-row">
+            <div>
+              <div style="font-size:13px;font-weight:700;">🔥 ৩ দিনের VIP পাস</div>
+              <div style="font-size:11px;color:#ffb300;">ছুটির দিনের সেরা অফার</div>
+            </div>
+            <button class="pack-pay-btn gold" onclick="buyVipCrypto('3_day_0.25')">✈ $0.25 USDT</button>
+          </div>
+
+          <div class="vip-pack-row">
+            <div>
+              <div style="font-size:13px;font-weight:700;">👑 ৭ দিনের VIP পাস</div>
+              <div style="font-size:11px;color:#ff8a80;">১ সপ্তাহের ফুল অ্যাক্সেস</div>
+            </div>
+            <button class="pack-pay-btn red" onclick="buyVipCrypto('7_day_0.50')">✈ $0.50 USDT</button>
+          </div>
+
+          <div class="points-box">
+            <div style="font-size:11.5px;color:#cbd5e1;">Your Current Points:</div>
+            <div style="font-size:24px;font-weight:900;color:#ff5252;margin:3px 0;">${gems} 💎</div>
+            <div style="font-size:11px;color:#9aa5b4;">পয়েন্ট দিয়ে কিনতে: 50 Points = 1 Days VIP (২৪ ঘণ্টায় সর্বোচ্চ 50)</div>
+          </div>
+
+          <div class="vip-action-stack">
+            <button class="btn-checkin" onclick="claimDailyCheckin()">
+              ${checkedToday ? "✅ Daily Check-in Done" : "📅 Daily Check-in (+5 Points)"}
+            </button>
+            <button class="btn-watch-ad" onclick="watchAdForPoints()">
+              ▶ Watch Ad &amp; Get 5 Points
+            </button>
+            <button class="btn-use-pts" onclick="activateVipPass()">
+              👑 Use Points for VIP
+            </button>
+          </div>
+        `;
+      } else if (activeSubTab === "spin") {
+        bodyHtml += `
+          <div style="text-align:center;">
+            <h3 style="color:var(--gold);margin-bottom:4px;">☸ Lucky Spin</h3>
+            <p style="font-size:12px;color:#8b95a5;">চাকা ঘুরিয়ে ফ্রি Points জিতুন!</p>
+            <div id="wheelDisc" style="width:130px;height:130px;border-radius:50%;margin:14px auto;border:4px solid var(--gold);background:radial-gradient(circle,#1e2738,#0e131d);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold);transition:transform 2.2s ease;transform:rotate(${wheelAngle}deg);">
+              🎡 SPIN
+            </div>
+            <div id="wheelResultText" style="font-size:13px;font-weight:700;color:#00e676;min-height:20px;margin-bottom:10px;">
+              ${spunToday ? "আজকের ফ্রি স্পিন সম্পন্ন হয়েছে!" : "স্পিন করতে নিচের বাটনে চাপুন"}
+            </div>
+            <button class="btn-use-pts" id="spinWheelBtn" ${spunToday ? "disabled style='opacity:0.6;cursor:not-allowed;'" : ""} onclick="spinLuckyWheel()">
+              ${spunToday ? "✓ আজকের স্পিন শেষ" : "🎡 এখনই স্পিন করুন"}
+            </button>
+          </div>
+        `;
+      } else {
+        bodyHtml += `
+          <div>
+            <h3 style="color:var(--gold);text-align:center;margin-bottom:10px;">🏆 Top Leaders</h3>
+            <div class="vip-pack-row">
+              <span>🥇 1. ARIF</span>
+              <strong style="color:#00e676;">320 💎</strong>
+            </div>
+            <div class="vip-pack-row">
+              <span>🥈 2. TANVIR</span>
+              <strong style="color:#00e676;">240 💎</strong>
+            </div>
+            <div class="vip-pack-row">
+              <span>🥉 3. ${userName} (You)</span>
+              <strong style="color:var(--gold);">${gems} 💎</strong>
+            </div>
+          </div>
+        `;
+      }
+
+      openProfileModalContent(bodyHtml);
+    }
+
+    function buyVipCrypto(planCode) {
+      openExternalUrl(`https://t.me/${BOT_USERNAME}?start=vip_${planCode}`);
+    }
+
+    function claimDailyCheckin() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (lastCheckinDate === today) {
+        alert("আজকের Daily Check-in ইতিমধ্যে নেওয়া হয়েছে!");
+        return;
+      }
+      lastCheckinDate = today;
+      localStorage.setItem("pv_last_checkin", lastCheckinDate);
+      addGemsWith24hCap(5);
+      openVipPassModal("vip");
+    }
+
+    function watchAdForPoints() {
+      openExternalUrl(AD_DIRECT_LINK);
+      addGemsWith24hCap(5);
+      openVipPassModal("vip");
     }
 
     function activateVipPass() {
       if (gems < 50) {
-        openProfileModalContent(`
-          <h3 style="color:#ff5252;margin-bottom:8px;">💎 Gems কম আছে</h3>
-          <p style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">VIP চালু করতে ৫০ Gems প্রয়োজন। ইনভাইট বা স্পিন করে Gems সংগ্রহ করুন।</p>
-          <button class="btn-blue" style="width:100%;" onclick="shareInvite()">🔗 এখনই ইনভাইট করুন (+10 Gems)</button>
-        `);
+        alert(`VIP চালু করতে ৫০ পয়েন্ট লাগবে! আপনার বর্তমান পয়েন্ট: ${gems}`);
         return;
       }
       gems -= 50;
       vipUntil = Date.now() + 24 * 60 * 60 * 1000;
       updateGemUI();
       openProfileModalContent(`
-        <h3 style="color:var(--green);margin-bottom:8px;">✅ VIP চালু হয়েছে!</h3>
-        <p style="font-size:13px;color:#cbd5e1;">আগামী ২৪ ঘণ্টা বিজ্ঞাপন ছাড়াই সব ভিডিও সরাসরি খুলবে।</p>
+        <div style="text-align:center;padding:10px 0;">
+          <h3 style="color:var(--green);margin-bottom:8px;">✅ 1 Day VIP চালু হয়েছে!</h3>
+          <p style="font-size:13px;color:#cbd5e1;">আগামী ২৪ ঘণ্টা বিজ্ঞাপন ছাড়াই সব ভিডিও সরাসরি দেখতে পারবেন।</p>
+        </div>
       `);
     }
 
@@ -1484,24 +1735,7 @@
     }
 
     function openLuckyWheelModal() {
-      const today = new Date().toISOString().slice(0, 10);
-      const spunToday = lastSpinDate === today;
-
-      openProfileModalContent(`
-        <div style="text-align:center;">
-          <h3 style="color:var(--gold);margin-bottom:4px;">☸ Lucky Wheel</h3>
-          <p style="font-size:12px;color:#8b95a5;">চাকা ঘুরিয়ে ফ্রি Gems জিতুন!</p>
-          <div id="wheelDisc" style="width:130px;height:130px;border-radius:50%;margin:14px auto;border:4px solid var(--gold);background:radial-gradient(circle,#1e2738,#0e131d);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold);transition:transform 2.2s ease;transform:rotate(${wheelAngle}deg);">
-            🎡 SPIN
-          </div>
-          <div id="wheelResultText" style="font-size:13px;font-weight:700;color:#00e676;min-height:20px;margin-bottom:10px;">
-            ${spunToday ? "আজকের ফ্রি স্পিন সম্পন্ন হয়েছে!" : "স্পিন করতে নিচের বাটনে চাপুন"}
-          </div>
-          <button class="btn-gold" style="width:100%;" id="spinWheelBtn" ${spunToday ? "disabled style='opacity:0.6;cursor:not-allowed;'" : ""} onclick="spinLuckyWheel()">
-            ${spunToday ? "✓ আজকের স্পিন শেষ" : "🎡 এখনই স্পিন করুন"}
-          </button>
-        </div>
-      `);
+      openVipPassModal("spin");
     }
 
     function spinLuckyWheel() {
@@ -1519,11 +1753,14 @@
       if (disc) disc.style.transform = `rotate(${wheelAngle}deg)`;
 
       setTimeout(() => {
-        gems += prize;
         lastSpinDate = today;
         localStorage.setItem("pv_last_spin", lastSpinDate);
-        updateGemUI();
-        if (resEl) resEl.innerText = `🎉 অভিনন্দন! +${prize} Gems জিতেছেন!`;
+        const added = addGemsWith24hCap(prize);
+        if (resEl) {
+          resEl.innerText = added > 0
+            ? `🎉 অভিনন্দন! +${added} Points জিতেছেন!`
+            : "২৪ ঘণ্টার 50 Points লিমিট পূর্ণ হয়েছে!";
+        }
         if (btn) {
           btn.innerText = "✓ আজকের স্পিন শেষ";
           btn.style.opacity = "0.6";
@@ -1592,6 +1829,7 @@
       }
     }
 
+    sync24hGemWindow();
     updateGemUI();
     renderVideos();
     loadVideosJson();
