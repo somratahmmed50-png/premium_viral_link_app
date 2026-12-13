@@ -33,7 +33,7 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 76px;
+      padding-bottom: 78px;
       overflow-x: hidden;
     }
 
@@ -145,6 +145,7 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
     }
     .free-tag {
       background: var(--red);
@@ -153,6 +154,10 @@
       padding: 2px 6px;
       border-radius: 99px;
       font-weight: 800;
+    }
+    .free-tag.vip-on {
+      background: var(--gold);
+      color: #111;
     }
     .home-icon-btn {
       width: 32px;
@@ -506,27 +511,43 @@
       cursor: pointer;
     }
 
-    /* Profile Tab */
+    /* Profile Tab (Screenshot Style) */
+    .profile-sheet {
+      background: #0e131d;
+      border: 1px solid #1e2738;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .sheet-handle {
+      width: 44px;
+      height: 4px;
+      border-radius: 99px;
+      background: #2a3346;
+      margin: 0 auto 14px;
+    }
     .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       align-items: center;
       gap: 14px;
       margin-bottom: 12px;
     }
     .profile-avatar {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
       border-radius: 50%;
-      border: 2px solid var(--red);
-      background: #1b2230;
+      border: 2.5px solid #ff5252;
+      background: #171d29;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 26px;
+      box-shadow: 0 0 18px rgba(255, 82, 82, 0.25);
     }
     .level-bar {
       height: 6px;
@@ -550,17 +571,24 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .mini-stat-card:active {
+      transform: scale(0.985);
     }
     .vip-box {
-      background: var(--bg-card);
-      border: 1px solid #4a3b18;
+      background: #15171e;
+      border: 1.5px solid #c9971c;
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 0 22px rgba(255, 179, 0, 0.08);
     }
     .vip-inner {
-      background: var(--bg-card-2);
+      background: #1a212f;
+      border: 1px solid #263044;
       border-radius: 12px;
       padding: 12px;
       margin-top: 10px;
@@ -568,27 +596,76 @@
     .vip-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 12px;
     }
     .btn-blue {
-      background: var(--blue);
+      background: #2979ff;
       border: none;
       color: #fff;
-      padding: 9px;
-      border-radius: 99px;
+      padding: 10px;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
     }
     .btn-gold {
-      background: var(--gold);
+      background: #ffb300;
       border: none;
       color: #111;
-      padding: 9px;
-      border-radius: 99px;
+      padding: 10px;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 13px;
+      cursor: pointer;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .feature-card {
+      background: #121722;
+      border: 1px solid #222b3d;
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .feature-card:active {
+      border-color: #3a4966;
+    }
+    .feature-ico {
+      font-size: 17px;
+      margin-bottom: 5px;
+      display: block;
+    }
+    .feature-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+    .feature-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .community-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .comm-btn {
+      background: #121722;
+      border: 1px solid #222b3d;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
       cursor: pointer;
     }
 
@@ -615,7 +692,7 @@
       border-radius: 20px;
       padding: 18px;
       position: relative;
-      max-height: 82vh;
+      max-height: 84vh;
       overflow-y: auto;
     }
     .modal-close {
@@ -682,6 +759,54 @@
       box-shadow: 0 4px 18px var(--red-glow);
     }
 
+    /* Lucky Wheel */
+    .wheel-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 14px auto;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      z-index: 5;
+      color: var(--gold);
+    }
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid var(--gold);
+      background: conic-gradient(
+        #e53935 0deg 60deg,
+        #19202d 60deg 120deg,
+        #00b248 120deg 180deg,
+        #19202d 180deg 240deg,
+        #2979ff 240deg 300deg,
+        #19202d 300deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 2.6s cubic-bezier(0.18, 0.89, 0.32, 1.02);
+    }
+    .wheel-center {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #0e131d;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
     /* Watchlist Row */
     .watch-row {
       display: flex;
@@ -693,6 +818,7 @@
       padding: 8px 10px;
       margin-bottom: 8px;
       gap: 10px;
+      cursor: pointer;
     }
     .watch-row img {
       width: 52px;
@@ -758,7 +884,10 @@
       PREMIUM VIRAL <span class="brand-badge">LINK</span>
     </div>
     <div class="header-right">
-      <div class="gem-pill">💎 <span id="gemCount">0</span> <span class="free-tag">FREE</span></div>
+      <div class="gem-pill" onclick="openVipProgressModal()">
+        💎 <span id="gemCount">0</span>
+        <span class="free-tag" id="headerTierTag">FREE</span>
+      </div>
       <div class="home-icon-btn" onclick="switchTab('home')">🏠</div>
     </div>
   </header>
@@ -807,54 +936,77 @@
 
     <!-- PROFILE TAB -->
     <section id="tab-profile" class="view-section">
-      <div class="profile-card">
-        <div class="profile-avatar">👤</div>
-        <div style="flex:1;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong id="tgUserName" style="font-size:16px;">SAMRAT</strong>
-            <span style="background:#232b3b;font-size:10px;padding:2px 7px;border-radius:6px;color:#9aa5b4;">FREE USER</span>
-          </div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Explorer Level 1</div>
-          <div class="level-bar"><div class="level-fill"></div></div>
-        </div>
-      </div>
+      <div class="profile-sheet">
+        <div class="sheet-handle"></div>
 
-      <div class="two-col-grid">
-        <div class="mini-stat-card">
-          <div style="font-size:12px;color:var(--text-muted);">💎 Gems Balance</div>
-          <div style="font-size:20px;font-weight:800;margin-top:4px;" id="profileGems">0</div>
-        </div>
-        <div class="mini-stat-card">
-          <div style="font-size:12px;color:var(--gold);">👑 VIP Pass</div>
-          <div style="font-size:14px;font-weight:700;margin-top:6px;">Upgrade Now →</div>
-        </div>
-      </div>
-
-      <div class="vip-box">
-        <div style="font-weight:700;color:var(--gold);font-size:14px;">🎁 VIP Missions (ফ্রি ভিআইপি অফার)</div>
-        <div class="vip-inner">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:13.5px;">🚀 বন্ধুদের ইনভাইট করুন</strong>
-            <span style="background:#00b248;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700;">+১০ Gems</span>
-          </div>
-          <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
-            বন্ধুদের ইনভাইট করলেই ৫০ পয়েন্ট দিয়ে ২৪ ঘণ্টার সম্পূর্ণ নো-অ্যাড ভিআইপি উপভোগ করুন!
-          </p>
-          <div class="vip-btns">
-            <button class="btn-blue" onclick="shareInvite()">🔗 ইনভাইট</button>
-            <button class="btn-gold" onclick="alert('আপনার বর্তমান ব্যালেন্স: ' + gems + ' Gems (VIP আনলক করতে ৫০ Gems প্রয়োজন)')">🎁 প্রগ্রেস</button>
+        <div class="profile-card">
+          <div class="profile-avatar">🤖</div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong id="tgUserName" style="font-size:16px;letter-spacing:1px;">SAM</strong>
+              <span id="profileTierBadge" style="background:#232b3b;font-size:10px;padding:2px 7px;border-radius:6px;color:#9aa5b4;font-weight:700;">FREE USER</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+              Explorer Level 1 • <span id="profileRefCount">0</span> Invites
+            </div>
+            <div class="level-bar"><div class="level-fill"></div></div>
           </div>
         </div>
-      </div>
 
-      <div class="two-col-grid">
-        <div class="mini-stat-card" style="cursor:pointer;" onclick="switchTab('saved')">
-          <div style="font-weight:700;font-size:14px;">🔖 My Saved</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Watchlist videos</div>
+        <div class="two-col-grid">
+          <div class="mini-stat-card" onclick="openVipProgressModal()">
+            <div style="font-size:12px;color:var(--text-muted);">💎 Gems Balance</div>
+            <div style="font-size:20px;font-weight:800;margin-top:4px;" id="profileGems">0</div>
+          </div>
+          <div class="mini-stat-card" onclick="openVipPassModal()">
+            <div style="font-size:12px;color:var(--gold);font-weight:700;">👑 VIP Pass</div>
+            <div style="font-size:14px;font-weight:700;margin-top:6px;" id="profileVipStatusText">Upgrade Now →</div>
+          </div>
         </div>
-        <div class="mini-stat-card" style="cursor:pointer;" onclick="shareInvite()">
-          <div style="font-weight:700;font-size:14px;">🔗 Refer & Earn</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Get 10 Gems free</div>
+
+        <div class="vip-box">
+          <div style="font-weight:700;color:var(--gold);font-size:14px;">🎁 VIP Missions (ফ্রি ভিআইপি অফার)</div>
+          <div class="vip-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13.5px;">🚀 বন্ধুদের ইনভাইট করুন</strong>
+              <span style="background:#00b248;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;">+১০ Gems</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+              বন্ধুদের ইনভাইট করলেই ৫০ পয়েন্ট দিয়ে ২৪ ঘণ্টার সম্পূর্ণ নো-অ্যাড ভিআইপি উপভোগ করুন!
+            </p>
+            <div class="vip-btns">
+              <button class="btn-blue" onclick="shareInvite()">🔗 ইনভাইট</button>
+              <button class="btn-gold" onclick="openVipProgressModal()">🎁 প্রগ্রেস</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card" onclick="switchTab('saved')">
+            <span class="feature-ico" style="color:#ff5252;">🔖</span>
+            <div class="feature-title">My Saved</div>
+            <div class="feature-sub">Watchlist videos (<span id="profileSavedMini">0</span>)</div>
+          </div>
+          <div class="feature-card" onclick="shareInvite()">
+            <span class="feature-ico" style="color:#40c4ff;">🔗</span>
+            <div class="feature-title">Refer &amp; Earn</div>
+            <div class="feature-sub">Get 10 Gems free</div>
+          </div>
+          <div class="feature-card" onclick="openVideoRequestModal()">
+            <span class="feature-ico" style="color:#00e676;">⇄</span>
+            <div class="feature-title">Video Request</div>
+            <div class="feature-sub">Track request status (<span id="profileReqMini">0</span>)</div>
+          </div>
+          <div class="feature-card" onclick="openLuckyWheelModal()">
+            <span class="feature-ico" style="color:#ffb300;">☸</span>
+            <div class="feature-title">Lucky Wheel</div>
+            <div class="feature-sub">Spin &amp; win points</div>
+          </div>
+        </div>
+
+        <div class="community-bar">
+          <div class="comm-btn" onclick="openExternalUrl('https://t.me/' + BOT_USERNAME)">📢</div>
+          <div class="comm-btn" onclick="shareInvite()">✈</div>
         </div>
       </div>
     </section>
@@ -892,7 +1044,7 @@
         </div>
         <div class="stat-box">
           <div>↪️</div>
-          <div class="num">1</div>
+          <div class="num" id="detSharesCount">1</div>
           <div class="lbl">SHARE</div>
         </div>
       </div>
@@ -925,7 +1077,7 @@
       <h3 style="text-align:center;color:#ff5252;font-size:17px;">☁️ Select Quality / Part</h3>
       <div class="how-box">
         <strong style="color:var(--gold);">ℹ️ How to Download?</strong><br/>
-        যেকোনো পার্ট বাছাই করে <strong>10 সেকেন্ড</strong> থাকুন, তারপর ফেরত এসে 'ভিডিও নিন' বাটনে চাপুন!
+        যেকোনো পার্ট বাছাই করে <strong>10 সেকেন্ড</strong> থাকুন, ১০ সেকেন্ড পর স্বয়ংক্রিয়ভাবে ভিডিওটি ওপেন হবে অথবা 'ভিডিও নিন' বাটনে চাপুন!
       </div>
       <div id="partsContainer"></div>
     </div>
@@ -937,17 +1089,22 @@
       <button class="modal-close" onclick="closeModals()">✕</button>
       <div class="unlock-icon">🔒</div>
       <h3 style="font-size:19px;margin-bottom:4px;">Unlock Your Video</h3>
-      <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">ভিডিও আনলক করুন</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;" id="unlockPartLabel">ভিডিও আনলক করুন</div>
       <div style="color:#ff8a3d;font-size:13.5px;font-weight:700;margin-bottom:8px;">
         🕒 10 সেকেন্ডের একটি বিজ্ঞাপন দেখতে হবে।
       </div>
       <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">
-        বাটনে চাপ দিয়ে ব্রাউজারে পুরো 10 সেকেন্ড থাকুন, তারপর ফিরে আসুন।
+        বাটনে চাপ দিয়ে ব্রাউজারে পুরো 10 সেকেন্ড থাকুন—১০ সেকেন্ড শেষ হলে ভিডিওটি স্বয়ংক্রিয়ভাবে ওপেন হবে।
       </p>
       <button id="unlockActionBtn" class="unlock-btn" onclick="handleUnlockClick()">
-        🎬 বিজ্ঞাপন দেখুন & ভিডিও আনলক করুন
+        🎬 বিজ্ঞাপন দেখুন &amp; ভিডিও আনলক করুন
       </button>
     </div>
+  </div>
+
+  <!-- Profile Action Modal -->
+  <div id="profileModal" class="modal-overlay">
+    <div class="modal-box" id="profileModalBody"></div>
   </div>
 
   <!-- Bottom Navigation -->
@@ -971,12 +1128,10 @@
   </nav>
 
   <script>
-    // ==========================================
-    // ১. আপনার অ্যাড লিঙ্ক এবং ভিডিও লিস্ট এখানে এডিট করুন
-    // ==========================================
-    const AD_DIRECT_LINK = "https://t.me/"; // এখানে আপনার অ্যাড বা টেলিগ্রাম লিঙ্ক বসান
+    const BOT_USERNAME = "premiumvirallinkbot";
+    let AD_DIRECT_LINK = "https://t.me/";
 
-    const VIDEOS = [
+    let VIDEOS = [
       {
         id: 1929,
         title: "নতুন ভাইরাল কালেকশন এই ভিডিওর সম্পূর্ণ হাইলাইটস ও পর্ব #1929",
@@ -986,43 +1141,25 @@
         downloads: 682,
         trending: true,
         thumb: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
-        videoLink: "https://t.me/" // পার্ট আনলক হলে যে লিঙ্কে যাবে
-      },
-      {
-        id: 1926,
-        title: "আজকের সেরা ভাইরাল ক্লিপ কালেকশন ফুল এইচডি পার্ট #1926",
-        time: "৭ ঘণ্টা আগে",
-        parts: 5,
-        likes: 98,
-        downloads: 540,
-        trending: true,
-        thumb: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=80",
-        videoLink: "https://t.me/"
-      },
-      {
-        id: 1924,
-        title: "নিউ ভাইরাল কালেকশন এক্সক্লুসিভ সব পর্ব একসাথে #1924",
-        time: "৮ ঘণ্টা আগে",
-        parts: 3,
-        likes: 76,
-        downloads: 419,
-        trending: false,
-        thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=80",
         videoLink: "https://t.me/"
       }
     ];
 
-    // ==========================================
-    // অ্যাপ লজিক (নিচে হাত দেওয়ার প্রয়োজন নেই)
-    // ==========================================
     let currentVideo = VIDEOS[0];
+    let selectedPartNum = 1;
     let savedIds = JSON.parse(localStorage.getItem("pv_saved") || "[]");
     let gems = parseInt(localStorage.getItem("pv_gems") || "0", 10);
-    let commentsMap = {};
+    let inviteCount = parseInt(localStorage.getItem("pv_invites") || "0", 10);
+    let vipUntil = parseInt(localStorage.getItem("pv_vip_until") || "0", 10);
+    let commentsMap = JSON.parse(localStorage.getItem("pv_comments") || "{}");
+    let videoRequests = JSON.parse(localStorage.getItem("pv_requests") || "[]");
+    let lastSpinDate = localStorage.getItem("pv_last_spin") || "";
+    let wheelAngle = 0;
+
     let adOpened = false;
     let countdownTimer = null;
+    let autoOpenTimeout = null;
 
-    // Telegram WebApp Init
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
@@ -1032,15 +1169,66 @@
       }
     }
 
-    // Hide Splash Screen
     setTimeout(() => {
       document.getElementById("splashScreen").classList.add("hide");
     }, 1500);
 
+    function isVipActive() {
+      return Date.now() < vipUntil;
+    }
+
+    function openExternalUrl(url) {
+      const target = url || AD_DIRECT_LINK;
+      if (tg && tg.openLink) {
+        try {
+          tg.openLink(target);
+          return;
+        } catch (e) {}
+      }
+      window.open(target, "_blank", "noopener,noreferrer");
+    }
+
+    function getRefCode() {
+      const uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id
+        ? tg.initDataUnsafe.user.id
+        : (localStorage.getItem("pv_guest_id") || (() => {
+            const id = Math.floor(10000000 + Math.random() * 90000000);
+            localStorage.setItem("pv_guest_id", String(id));
+            return id;
+          })());
+      return `https://t.me/${BOT_USERNAME}?start=ref_${uid}`;
+    }
+
     function updateGemUI() {
+      const vip = isVipActive();
       document.getElementById("gemCount").innerText = gems;
       document.getElementById("profileGems").innerText = gems;
-      localStorage.setItem("pv_gems", gems);
+      document.getElementById("profileRefCount").innerText = inviteCount;
+      document.getElementById("profileSavedMini").innerText = savedIds.length;
+      document.getElementById("profileReqMini").innerText = videoRequests.length;
+
+      const headerTag = document.getElementById("headerTierTag");
+      const profileBadge = document.getElementById("profileTierBadge");
+      const vipText = document.getElementById("profileVipStatusText");
+
+      if (vip) {
+        headerTag.innerText = "VIP";
+        headerTag.classList.add("vip-on");
+        profileBadge.innerText = "👑 VIP USER";
+        profileBadge.style.color = "#ffb300";
+        vipText.innerText = "Active (24h) ✓";
+      } else {
+        headerTag.innerText = "FREE";
+        headerTag.classList.remove("vip-on");
+        profileBadge.innerText = "FREE USER";
+        profileBadge.style.color = "#9aa5b4";
+        vipText.innerText = "Upgrade Now →";
+      }
+
+      localStorage.setItem("pv_gems", String(gems));
+      localStorage.setItem("pv_invites", String(inviteCount));
+      localStorage.setItem("pv_vip_until", String(vipUntil));
+      localStorage.setItem("pv_requests", JSON.stringify(videoRequests));
     }
 
     function switchTab(tab) {
@@ -1052,6 +1240,7 @@
       if (navEl) navEl.classList.add("active");
 
       if (tab === "saved") renderSaved();
+      if (tab === "profile") updateGemUI();
       window.scrollTo(0, 0);
     }
 
@@ -1149,6 +1338,7 @@
       }
       localStorage.setItem("pv_saved", JSON.stringify(savedIds));
       updateSaveButtonUI();
+      updateGemUI();
     }
 
     function updateSaveButtonUI() {
@@ -1199,6 +1389,7 @@
       if (!txt) return;
       if (!commentsMap[currentVideo.id]) commentsMap[currentVideo.id] = [];
       commentsMap[currentVideo.id].push(txt);
+      localStorage.setItem("pv_comments", JSON.stringify(commentsMap));
       inp.value = "";
       renderComments();
     }
@@ -1210,7 +1401,7 @@
         html += `
           <button class="part-btn" onclick="openUnlockModal(${i})">
             <span>⬇️ Video Part ${i} [HD]</span>
-            <span>👑</span>
+            <span>${isVipActive() ? "⚡ VIP" : "👑"}</span>
           </button>
         `;
       }
@@ -1219,20 +1410,40 @@
     }
 
     function openUnlockModal(partNum) {
+      selectedPartNum = partNum || 1;
       closeModals();
+
+      if (isVipActive()) {
+        deliverUnlockedVideo();
+        return;
+      }
+
       adOpened = false;
       clearInterval(countdownTimer);
+      clearTimeout(autoOpenTimeout);
+
+      document.getElementById("unlockPartLabel").innerText = `Video Part ${selectedPartNum} আনলক করুন`;
       const btn = document.getElementById("unlockActionBtn");
+      btn.disabled = false;
       btn.style.background = "#e53935";
       btn.innerText = "🎬 বিজ্ঞাপন দেখুন & ভিডিও আনলক করুন";
       document.getElementById("unlockModal").classList.add("show");
     }
 
+    function deliverUnlockedVideo() {
+      currentVideo.downloads += 1;
+      document.getElementById("detDownloads").innerText = currentVideo.downloads;
+      openExternalUrl(currentVideo.videoLink || AD_DIRECT_LINK);
+      closeModals();
+    }
+
     function handleUnlockClick() {
       const btn = document.getElementById("unlockActionBtn");
+
       if (!adOpened) {
         adOpened = true;
-        window.open(AD_DIRECT_LINK, "_blank");
+        openExternalUrl(AD_DIRECT_LINK);
+
         let sec = 10;
         btn.disabled = true;
         btn.style.background = "#455a64";
@@ -1244,32 +1455,220 @@
             btn.innerText = `⏳ অপেক্ষা করুন (${sec} সেকেন্ড)...`;
           } else {
             clearInterval(countdownTimer);
+            gems += 5;
+            updateGemUI();
             btn.disabled = false;
             btn.style.background = "#00c853";
-            btn.innerText = "✅ ভিডিও নিন (Watch Now)";
+            btn.innerText = "✅ ভিডিও আনলকড (+5 Gems) — খুলছে...";
+
+            autoOpenTimeout = setTimeout(() => {
+              deliverUnlockedVideo();
+            }, 500);
           }
         }, 1000);
       } else {
-        currentVideo.downloads += 1;
-        document.getElementById("detDownloads").innerText = currentVideo.downloads;
-        window.open(currentVideo.videoLink, "_blank");
-        closeModals();
+        deliverUnlockedVideo();
       }
     }
 
     function closeModals() {
+      clearInterval(countdownTimer);
+      clearTimeout(autoOpenTimeout);
       document.getElementById("qualityModal").classList.remove("show");
       document.getElementById("unlockModal").classList.remove("show");
+      document.getElementById("profileModal").classList.remove("show");
+    }
+
+    function openProfileModalContent(html) {
+      document.getElementById("profileModalBody").innerHTML =
+        `<button class="modal-close" onclick="closeModals()">✕</button>` + html;
+      document.getElementById("profileModal").classList.add("show");
     }
 
     function shareInvite() {
+      const link = getRefCode();
+      inviteCount += 1;
       gems += 10;
       updateGemUI();
-      alert("রেফার লিঙ্ক কপি হয়েছে! (+১০ Gems যোগ করা হয়েছে)");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+
+      const shareText = encodeURIComponent("ফ্রি ভাইরাল কালেকশন দেখতে এই লিঙ্কে জয়েন করুন:\n" + link);
+      openProfileModalContent(`
+        <h3 style="margin-bottom:8px;">🔗 আপনার রেফারেল লিঙ্ক</h3>
+        <p style="font-size:12px;color:#8b95a5;margin-bottom:10px;">+১০ Gems যোগ হয়েছে! লিঙ্কটি কপি করা হয়েছে:</p>
+        <div style="background:#0f131b;border:1px solid #232c3d;padding:10px;border-radius:10px;font-size:12px;word-break:break-all;margin-bottom:12px;">${link}</div>
+        <button class="btn-blue" style="width:100%;" onclick="openExternalUrl('https://t.me/share/url?url=' + encodeURIComponent('${encodeURIComponent(link)}') + '&text=${shareText}')">📤 টেলিগ্রামে শেয়ার করুন</button>
+      `);
+    }
+
+    function openVipProgressModal() {
+      const target = 50;
+      const pct = Math.min(100, Math.round((gems / target) * 100));
+      const needed = Math.max(0, target - gems);
+
+      openProfileModalContent(`
+        <h3 style="color:var(--gold);margin-bottom:8px;">🎁 VIP প্রগ্রেস</h3>
+        <p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">
+          বর্তমান ব্যালেন্স: <strong>${gems} Gems</strong> / ${target} Gems
+        </p>
+        <div style="height:10px;background:#232b3b;border-radius:99px;overflow:hidden;margin-bottom:10px;">
+          <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#ffb300,#ff6d00);"></div>
+        </div>
+        <p style="font-size:12px;color:#8b95a5;margin-bottom:14px;">
+          ${needed === 0 ? "আপনার কাছে ২৪ ঘণ্টার VIP চালু করার মতো যথেষ্ট Gems আছে!" : "VIP আনলক করতে আরও " + needed + " Gems প্রয়োজন।"}
+        </p>
+        <button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="openVipPassModal()">👑 VIP Pass অপশন দেখুন</button>
+        <button class="btn-blue" style="width:100%;" onclick="resetGemsToZero()">↺ Gems ব্যালেন্স 0 করুন</button>
+      `);
+    }
+
+    function resetGemsToZero() {
+      gems = 0;
+      updateGemUI();
+      openVipProgressModal();
+    }
+
+    function openVipPassModal() {
+      const active = isVipActive();
+      openProfileModalContent(`
+        <h3 style="color:var(--gold);margin-bottom:8px;">👑 VIP Pass (২৪ ঘণ্টা)</h3>
+        <p style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">
+          স্ট্যাটাস: <strong>${active ? "VIP Active ✓" : "Free User"}</strong><br/>
+          ৫০ Gems দিয়ে ২৪ ঘণ্টার VIP চালু করলে বিজ্ঞাপন ছাড়াই সরাসরি ভিডিও খুলবে।
+        </p>
+        <button class="btn-gold" style="width:100%;" onclick="activateVipPass()">
+          ${gems >= 50 ? "✨ ৫০ Gems দিয়ে VIP চালু করুন" : "🔒 ৫০ Gems লাগবে (বর্তমানে " + gems + " Gems)"}
+        </button>
+      `);
+    }
+
+    function activateVipPass() {
+      if (gems < 50) {
+        openProfileModalContent(`
+          <h3 style="color:#ff5252;margin-bottom:8px;">💎 Gems কম আছে</h3>
+          <p style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">VIP চালু করতে ৫০ Gems প্রয়োজন। ইনভাইট বা স্পিন করে Gems সংগ্রহ করুন।</p>
+          <button class="btn-blue" style="width:100%;" onclick="shareInvite()">🔗 এখনই ইনভাইট করুন (+10 Gems)</button>
+        `);
+        return;
+      }
+      gems -= 50;
+      vipUntil = Date.now() + 24 * 60 * 60 * 1000;
+      updateGemUI();
+      openProfileModalContent(`
+        <h3 style="color:var(--green);margin-bottom:8px;">✅ VIP চালু হয়েছে!</h3>
+        <p style="font-size:13px;color:#cbd5e1;">আগামী ২৪ ঘণ্টা বিজ্ঞাপন ছাড়াই সব ভিডিও সরাসরি খুলবে।</p>
+      `);
+    }
+
+    function openVideoRequestModal() {
+      const rows = videoRequests.length
+        ? videoRequests.map(r => `
+            <div style="background:#0f131b;border:1px solid #232c3d;padding:9px 11px;border-radius:10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span style="font-size:12px;color:#e2e8f0;">${r.name}</span>
+              <span style="font-size:10px;background:#1e293b;color:#ffb300;padding:3px 7px;border-radius:99px;font-weight:700;">${r.status}</span>
+            </div>
+          `).join("")
+        : `<p style="font-size:12px;color:#8b95a5;margin-bottom:10px;">এখনো কোনো ভিডিও রিকোয়েস্ট পাঠানো হয়নি।</p>`;
+
+      openProfileModalContent(`
+        <h3 style="color:#00e676;margin-bottom:8px;">⇄ Video Request</h3>
+        <p style="font-size:12px;color:#8b95a5;margin-bottom:10px;">যে ভিডিও বা পর্বটি চান তার নাম বা কোড লিখুন:</p>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input id="reqTitleInput" type="text" placeholder="যেমন: পর্ব #1930" style="flex:1;background:#0f131b;border:1px solid #232c3d;border-radius:10px;padding:9px 12px;color:#fff;font-size:12px;outline:none;" />
+          <button class="btn-blue" style="padding:9px 14px;" onclick="submitVideoRequest()">পাঠান</button>
+        </div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#cbd5e1;">রিকোয়েস্ট স্ট্যাটাস:</div>
+        ${rows}
+      `);
+    }
+
+    function submitVideoRequest() {
+      const inp = document.getElementById("reqTitleInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      videoRequests.unshift({ name: val, status: "Pending" });
+      updateGemUI();
+      openVideoRequestModal();
+    }
+
+    function openLuckyWheelModal() {
+      const today = new Date().toISOString().slice(0, 10);
+      const spunToday = lastSpinDate === today;
+
+      openProfileModalContent(`
+        <div style="text-align:center;">
+          <h3 style="color:var(--gold);margin-bottom:4px;">☸ Lucky Wheel</h3>
+          <p style="font-size:12px;color:#8b95a5;">চাকা ঘুরিয়ে ফ্রি Gems জিতুন!</p>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer">▼</div>
+            <div class="wheel-disc" id="wheelDisc" style="transform: rotate(${wheelAngle}deg);">
+              <div class="wheel-center">GEMS</div>
+            </div>
+          </div>
+          <div id="wheelResultText" style="font-size:13px;font-weight:700;color:#00e676;min-height:20px;margin-bottom:10px;">
+            ${spunToday ? "আজকের ফ্রি স্পিন সম্পন্ন হয়েছে!" : "স্পিন করতে নিচের বাটনে চাপুন"}
+          </div>
+          <button class="btn-gold" style="width:100%;" id="spinWheelBtn" ${spunToday ? "disabled style='opacity:0.6;cursor:not-allowed;'" : ""} onclick="spinLuckyWheel()">
+            ${spunToday ? "✓ আজকের স্পিন শেষ" : "🎡 এখনই স্পিন করুন"}
+          </button>
+        </div>
+      `);
+    }
+
+    function spinLuckyWheel() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (lastSpinDate === today) return;
+
+      const rewards = [2, 5, 10, 3, 8, 5];
+      const prize = rewards[Math.floor(Math.random() * rewards.length)];
+      wheelAngle += 1080 + Math.floor(Math.random() * 300);
+
+      const disc = document.getElementById("wheelDisc");
+      const btn = document.getElementById("spinWheelBtn");
+      const resEl = document.getElementById("wheelResultText");
+      if (btn) btn.disabled = true;
+      if (disc) disc.style.transform = `rotate(${wheelAngle}deg)`;
+
+      setTimeout(() => {
+        gems += prize;
+        lastSpinDate = today;
+        localStorage.setItem("pv_last_spin", lastSpinDate);
+        updateGemUI();
+        if (resEl) resEl.innerText = `🎉 অভিনন্দন! +${prize} Gems জিতেছেন!`;
+        if (btn) {
+          btn.innerText = "✓ আজকের স্পিন শেষ";
+          btn.style.opacity = "0.6";
+        }
+      }, 2650);
+    }
+
+    async function loadVideosJson() {
+      try {
+        const res = await fetch("./videos.json?v=" + Date.now());
+        if (!res.ok) throw new Error("videos.json load failed");
+        const data = await res.json();
+
+        if (data.adDirectLink) {
+          AD_DIRECT_LINK = data.adDirectLink;
+        }
+        if (Array.isArray(data.videos) && data.videos.length > 0) {
+          VIDEOS = data.videos;
+          currentVideo = VIDEOS[0];
+          renderVideos();
+          renderSaved();
+        }
+      } catch (err) {
+        console.log("Fallback videos active:", err);
+      }
     }
 
     updateGemUI();
     renderVideos();
+    loadVideosJson();
   </script>
 </body>
 </html>
