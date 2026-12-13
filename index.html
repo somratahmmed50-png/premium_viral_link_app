@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BD Video Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #141923;
+      --card-2: #1b2230;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #ef4444;
+      --accent-2: #2563eb;
+      --border: #262f40;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .user-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .container {
+      padding: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--card-2);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 12px;
+    }
+
+    .caption {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .profile-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .profile-box h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .profile-box p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 14, 20, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span>BD MINI HUB</span>
+      <span class="badge">APP</span>
+    </div>
+    <div class="user-chip" id="userChip">Guest User</div>
+  </header>
+
+  <main class="container" id="mainContent"></main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span>🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-tab="saved" onclick="switchTab('saved')">
+      <span>🔖</span>
+      <span>Saved</span>
+    </button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+      <span>👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const displayName = tgUser ? (tgUser.first_name + (tgUser.last_name ? " " + tgUser.last_name : "")) : "Guest User";
+    document.getElementById("userChip").textContent = displayName;
+
+    // এখানে আপনার নিজের থাম্বনেইল লিঙ্ক, ক্যাপশন এবং ভিডিও লিঙ্ক বসাবেন
+    const VIDEOS = [
+      {
+        id: 1,
+        title: "নতুন পর্ব ০১ — শুরু হলো আজকের বিশেষ কালেকশন",
+        category: "Trending",
+        meta: "HD • Part 1",
+        thumbnail: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80",
+        url: "https://t.me/telegram"
+      },
+      {
+        id: 2,
+        title: "আজকের সেরা আপডেট — সম্পূর্ণ হাইলাইটস ও ক্লিপ",
+        category: "Series",
+        meta: "HD • Part 2",
+        thumbnail: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80",
+        url: "https://t.me/telegram"
+      },
+      {
+        id: 3,
+        title: "মোবাইল টিপস ও ট্রিক্স — দ্রুত কাজ করার সহজ উপায়",
+        category: "Tips",
+        meta: "1080p • Guide",
+        thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80",
+        url: "https://t.me/telegram"
+      }
+    ];
+
+    const CATEGORIES = ["All", "Trending", "Series", "Tips"];
+    let currentTab = "home";
+    let currentCat = "All";
+    let searchQuery = "";
+    let savedIds = JSON.parse(localStorage.getItem("saved_videos") || "[]");
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem("saved_videos", JSON.stringify(savedIds));
+      render();
+    }
+
+    function openVideo(url) {
+      if (tg && typeof tg.openLink === "function") {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function selectCategory(cat) {
+      currentCat = cat;
+      render();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      render();
+    }
+
+    function cardHTML(v) {
+      const isSaved = savedIds.includes(v.id);
+      return `
+        <article class="card">
+          <div class="thumb-wrap">
+            <img src="${v.thumbnail}" alt="${v.title}" loading="lazy" />
+            <span class="tag-pill">${v.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="caption">${v.title}</div>
+            <div class="meta">${v.meta}</div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="openVideo('${v.url}')">▶ Watch Now</button>
+              <button class="btn btn-secondary" onclick="toggleSave(${v.id})">
+                ${isSaved ? "✅ Saved" : "🔖 Save"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById("mainContent");
+
+      if (currentTab === "home") {
+        const filtered = VIDEOS.filter(v => {
+          const matchCat = currentCat === "All" || v.category === currentCat;
+          const matchSearch = !searchQuery || v.title.toLowerCase().includes(searchQuery) || v.category.toLowerCase().includes(searchQuery);
+          return matchCat && matchSearch;
+        });
+
+        main.innerHTML = `
+          <input
+            class="search-box"
+            type="text"
+            placeholder="ক্যাপশন বা ক্যাটাগরি লিখে খুঁজুন..."
+            value="${searchQuery}"
+            oninput="handleSearch(this.value)"
+          />
+          <div class="cats">
+            ${CATEGORIES.map(cat => `
+              <button class="cat-btn ${currentCat === cat ? "active" : ""}" onclick="selectCategory('${cat}')">
+                ${cat}
+              </button>
+            `).join("")}
+          </div>
+          <div class="section-title">ভিডিও লিস্ট (${filtered.length})</div>
+          ${filtered.length ? filtered.map(cardHTML).join("") : `<div class="empty">কোনো ভিডিও পাওয়া যায়নি।</div>`}
+        `;
+      } else if (currentTab === "saved") {
+        const savedList = VIDEOS.filter(v => savedIds.includes(v.id));
+        main.innerHTML = `
+          <div class="section-title">Saved Videos (${savedList.length})</div>
+          ${savedList.length ? savedList.map(cardHTML).join("") : `<div class="empty">এখনো কোনো ভিডিও সেভ করা হয়নি।</div>`}
+        `;
+      } else {
+        main.innerHTML = `
+          <div class="profile-box">
+            <h3>${displayName}</h3>
+            <p>Telegram ID: ${tgUser ? tgUser.id : "Browser Preview"}</p>
+            <p>মোট ভিডিও: ${VIDEOS.length} | সেভ করা ভিডিও: ${savedIds.length}</p>
+            <p>নিজের কনটেন্ট, থাম্বনেইল এবং নিয়ম মেনে অ্যাপটি কাস্টমাইজ করুন।</p>
+          </div>
+        `;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
